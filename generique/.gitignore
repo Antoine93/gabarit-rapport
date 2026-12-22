@@ -1,5 +1,5 @@
 # LaTeX build artifacts
-rapport/build/
+build/
 
 # LaTeX auxiliary files
 *.aux
