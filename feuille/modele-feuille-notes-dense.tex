@@ -1,0 +1,239 @@
+% =====================================================================
+% MODÈLE DE FEUILLE DE NOTES (aide-mémoire d'examen, recto verso)
+% =====================================================================
+% Compiler avec : lualatex modele-feuille-notes-dense.tex
+% (LuaLaTeX obligatoire : polices système Arial et Consolas, avec repli
+%  Segoe UI Symbol et Cambria Math pour les symboles ; polices Windows)
+%
+% ----- GUIDE POUR L'AGENT QUI REMPLIT CETTE FEUILLE ------------------
+% Objectif : tenir toute la matière sur une feuille (2 faces), lisible
+% en examen. Chaque mot doit servir ; la densité prime sur la prose.
+%
+% STRUCTURE
+%   \titre{...}  une bande noire par chapitre ou séance.
+%   \bloc{N. ...} un intertitre rouge par notion, numéroté à partir de 1
+%                dans chaque chapitre. Une notion = une question d'examen.
+%   Ordre des chapitres : le plus utile en examen d'abord, pas l'ordre
+%   du cours. Séparer les chapitres par un commentaire
+%   %% ===== section N-nom =====
+%
+% CONTENU D'UN BLOC (choisir la forme selon le contenu, voir les
+% exemples numérotés plus bas) :
+%   A. Définitions, propriétés     -> itemize, terme clé en \textbf
+%   B. Formules                    -> en ligne $...$ ; centrées gather*
+%   C. Matrices                    -> pmatrix dans {\setlength{\arraycolsep}{2pt} ...}
+%   D. Comparaison de méthodes     -> tabularx (colonnes Y et P)
+%   E. Recette, procédure          -> enumerate, puis vérification
+%   F. Calcul pas à pas            -> tableau Étape | Calcul | Exemple,
+%                                     coupé en plusieurs tabularx
+%   G. Exemple résolu              -> \textbf{Ex.} + lignes coupées par \\
+%   H. Code                        -> environnement Verbatim
+%   I. Lire un code                -> tableau Code | Sens
+%   J. Pièges                      -> tableau Symptôme | Cause / correctif
+%   K. Schéma texte (grille)       -> Verbatim
+%
+% CONVENTIONS
+%   - Décimales à la française dans les maths : $0{,}5$ (accolades
+%     obligatoires, sinon espace parasite après la virgule).
+%   - Coordonnées décimales séparées par des points-virgules :
+%     $(0{,}6;\ 4{,}6)$ ; entières par des virgules : $(1, 2, 3)$.
+%   - Fractions dans le texte : \tfrac ; produit : $\times$.
+%   - Mots-clés en \textbf, termes anglais en \textit.
+%   - Amorces en gras : \textbf{Ex.}, \textbf{Piège}, \textbf{Vérification}.
+%   - Guillemets : \og ... \fg{}.
+%   - Pas de \section : seulement \titre et \bloc (aucun numéro auto).
+%   - Largeurs de tableau toujours en fraction de \linewidth, pour
+%     suivre le nombre de colonnes.
+%   - Code : lignes courtes (environ 40 caractères), commentaires brefs
+%     en fin de ligne ; les lignes trop longues sont coupées
+%     automatiquement, mais restent moins lisibles.
+%
+% AJUSTER LA PLACE (dans cet ordre)
+%   1. Couper les phrases, fusionner les puces redondantes.
+%   2. Réduire \taille par pas de 0.1 pt (minimum lisible : environ 5 pt).
+%   3. Changer \colonnes (6 en paysage A4 à 5,5 pt).
+%   Vérifier dans le PDF : 2 pages au plus, aucun texte hors colonne.
+% =====================================================================
+\documentclass{article}
+\usepackage[a4paper,landscape,margin=5mm]{geometry}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{fvextra}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\usepackage{microtype}
+
+\directlua{luaotfload.add_fallback("repli", {
+  "Segoe UI Symbol:mode=harf;",
+  "Cambria Math:mode=harf;",
+})}
+\setmainfont{Arial}[RawFeature={fallback=repli}]
+\setmonofont{Consolas}[RawFeature={fallback=repli}]
+\frenchsetup{AutoSpacePunctuation=false}
+
+% ----- RÉGLAGES (les seuls à modifier d'une feuille à l'autre) --------
+\newcommand{\taille}{5.5}      % taille du texte, en pt (interligne = 112 %)
+\newcommand{\colonnes}{6}      % colonnes par face
+% ---------------------------------------------------------------------
+
+\renewcommand{\normalsize}{\fontsize{\taille}{\dimexpr\taille pt*112/100\relax}\selectfont}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5pt}
+\setlength{\columnsep}{3mm}
+\setlength{\columnseprule}{0.3pt}
+\setlength{\tabcolsep}{2pt}
+\setlength{\abovedisplayskip}{1pt}
+\setlength{\belowdisplayskip}{1pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\setlength{\aboverulesep}{0.4pt}
+\setlength{\belowrulesep}{0.4pt}
+\setlist[itemize]{nosep,leftmargin=2.2mm,label=\textbullet}
+\setlist[enumerate]{nosep,leftmargin=3mm}
+\fvset{fontsize=\fontsize{5.1}{5.9}\selectfont,xleftmargin=0pt,breaklines,breakanywhere,listparameters={\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}}
+
+% \titre{...} : bande noire, texte blanc gras (une par chapitre ou séance)
+\newcommand{\titre}[1]{\par\vspace{1pt}\noindent\colorbox{black!85}{\parbox{\dimexpr\linewidth-2\fboxsep}{\RaggedRight\color{white}\bfseries #1}}\par\nobreak\vspace{0.5pt}}
+% \bloc{...} : intertitre rouge gras + filet fin (une par notion)
+\newcommand{\bloc}[1]{\par\vspace{1pt}\noindent{\color{red}\bfseries\interlinepenalty=10000 #1\par}\nobreak\vspace{0.5pt}\hrule height 0.3pt\nobreak\vspace{0.5pt}}
+\setlength{\topsep}{0pt}
+\setlength{\partopsep}{0pt}
+% Colonnes de tableau : Y = largeur restante ; P{x\linewidth} = largeur fixe
+% (toujours en fraction de \linewidth pour suivre le nombre de colonnes)
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+\normalsize
+\begin{multicols*}{\colonnes}
+
+%% ===== section 1-chapitre-a =====
+\titre{Chapitre A : titre du chapitre}
+
+% --- A. Définitions et propriétés : itemize, terme clé en gras ---------
+\bloc{1. Définitions et propriétés}
+\begin{itemize}
+\item \textbf{Terme} : définition en une phrase ; ce qui le distingue des notions voisines.
+\item \textbf{Propriété} : énoncé court ; condition d'application entre parenthèses (si $x > 0$).
+\item \textbf{Choix} : option retenue, et pourquoi en quelques mots (plus rapide, plus stable).
+\end{itemize}
+
+% --- B. Formules : en ligne $...$, centrées dans gather* ----------------
+\bloc{2. Formules}
+Formule en ligne : $\bar x = \frac1n \sum_{i=1}^{n} x_i$. Plusieurs formules centrées, une par ligne :
+\begin{gather*}
+a \cdot b = a_x b_x + a_y b_y + a_z b_z \\
+\|u\| = \sqrt{x^2 + y^2 + z^2} \qquad \hat u = u / \|u\|
+\end{gather*}
+\begin{itemize}
+\item Chaque symbole défini juste après la formule : $n$ = nombre de valeurs.
+\end{itemize}
+
+% --- C. Matrices : arraycolsep réduit, une matrice par ligne -----------
+\bloc{3. Matrices}
+{\setlength{\arraycolsep}{2pt}
+\begin{gather*}
+A=\begin{pmatrix}1&0&0\\0&c&-s\\0&s&c\end{pmatrix}
+\\
+B=\frac12\begin{pmatrix}1&-1\\1&1\end{pmatrix}
+\end{gather*}}
+Lecture : ligne $k$ de $A$ = coefficients de la $k$-ième composante.
+
+% --- D. Comparaison : tabularx, 1re colonne fixe P, autres Y -----------
+\bloc{4. Méthodes comparées}
+\begin{tabularx}{\linewidth}{@{}P{0.17\linewidth}YY@{}}\toprule
+\textbf{Méthode} & \textbf{Principe ; données} & \textbf{Avantages ; limites} \\\midrule
+Méthode 1 & principe en quelques mots ; données requises & \textbf{simple} ; coût élevé \\\midrule
+Méthode 2 & principe ; données & rapide ; résultat \textbf{non garanti} \\\bottomrule
+\end{tabularx}
+\textbf{Quand choisir} : méthode 1 si le critère X compte ; sinon méthode 2.
+
+% --- E. Recette : enumerate, puis ce qu'il faut vérifier ---------------
+\bloc{5. Recette : résoudre un problème type}
+\begin{enumerate}
+\item Identifier les données et l'inconnue.
+\item Appliquer la formule du bloc 2.
+\item Vérifier : ordre de grandeur, unités, somme des poids $= 1$.
+\end{enumerate}
+\textbf{Vérification rapide} : un résultat aberrant vient le plus souvent d'une erreur de signe ou de virgule.
+
+% --- F. Calcul pas à pas : un tabularx par groupe de lignes ------------
+% Un tableau ne se coupe pas entre deux colonnes : le scinder en
+% plusieurs tabularx de mêmes colonnes (le premier ouvre par \toprule,
+% les suivants par \midrule, le dernier ferme par \bottomrule) pour
+% laisser la mise en page passer à la colonne suivante.
+\bloc{6. Calcul pas à pas}
+Exemple : normaliser $u = (0, 3, 4)$.
+
+\begin{tabularx}{\linewidth}{@{}P{0.15\linewidth}YP{0.26\linewidth}@{}}\toprule
+\textbf{Étape} & \textbf{Calcul} & \textbf{Exemple} \\\midrule
+1. Longueur & $\sqrt{x^2 + y^2 + z^2}$ & $5$ \\
+\end{tabularx}
+\begin{tabularx}{\linewidth}{@{}P{0.15\linewidth}YP{0.26\linewidth}@{}}\midrule
+2. Diviser & chaque composante par la longueur & $(0;$ $0{,}6;$ $0{,}8)$ \\\midrule
+3. Vérifier & longueur du résultat $= 1$ & $0{,}36 + 0{,}64 = 1$ \\\bottomrule
+\end{tabularx}
+
+%% ===== section 2-chapitre-b =====
+\titre{Chapitre B : titre du chapitre}
+
+% --- G. Exemple résolu : énoncé en gras, lignes coupées par \\ --------
+\bloc{1. Exemples résolus}
+\textbf{Cas 1}, $u=\tfrac12$ ; $p_0=(0,0)$, $p_1=(2,4)$.\\
+Poids $\tfrac12, \tfrac12$ ($0{,}5$ ; $0{,}5$) ; $p=\tfrac12(p_0+p_1)$.\\
+$x=1$ ; $y=2$.
+
+\textbf{Cas 2}, $u=\tfrac14$ ; mêmes points.\\
+Poids $\tfrac34, \tfrac14$ ($0{,}75$ ; $0{,}25$).\\
+$x=\tfrac12=0{,}5$ ; $y=1$.
+
+% --- H. Code : Verbatim, lignes courtes, commentaires en fin de ligne --
+\bloc{2. Code de référence}
+\begin{Verbatim}
+function moyenne(t) {      // t : tableau
+  var s = 0;
+  for (var i = 0; i < t.length; ++i)
+    s += t[i];
+  return s / t.length;     // t non vide
+}
+\end{Verbatim}
+\textbf{Piège} : un \texttt{t.length} nul donne une division par zéro. Dans le texte, les noms tirés du code vont en \verb|\texttt|.
+
+% --- I. Lire un code : tableau Code | Sens ------------------------------
+\bloc{3. Lire un code}
+\begin{tabularx}{\linewidth}{@{}P{0.55\linewidth}Y@{}}\toprule
+\textbf{Code} & \textbf{Sens} \\\midrule
+\texttt{normalize(b - a)} & vecteur unitaire de $a$ vers $b$ \\\midrule
+\texttt{max(dot(u, v), 0.0)} & $u \cdot v$, forcé à 0 si négatif \\\bottomrule
+\end{tabularx}
+À vérifier dans un code : vecteurs normalisés, sens arrivée $-$ départ.
+
+% --- J. Pièges : tableau Symptôme | Cause / correctif ------------------
+\bloc{4. Vérifications et pièges}
+\begin{tabularx}{\linewidth}{@{}P{0.36\linewidth}Y@{}}\toprule
+\textbf{Symptôme} & \textbf{Cause / correctif} \\\midrule
+Résultat de signe inverse & ordre des opérandes inversé : $b - a$, pas $a - b$ \\\midrule
+Valeur trop grande & oubli de la normalisation ; diviser par la longueur \\\midrule
+\og Ai-je fini ? \fg{} & dernière division faite ; vérifier la longueur $= 1$ \\\bottomrule
+\end{tabularx}
+
+% --- K. Schéma texte : grille ou tableau en Verbatim --------------------
+\bloc{5. Schéma en grille}
+\begin{Verbatim}
+1001 | 1000 | 1010
+0001 | 0000 | 0010
+0101 | 0100 | 0110
+\end{Verbatim}
+\begin{itemize}
+\item Règle de lecture en une ligne, sous le schéma.
+\item \textbf{Ex.} : $(12, -3) = 0110$ et $(5, 4) = 0000$, donc calculer.
+\end{itemize}
+
+\end{multicols*}
+\end{document}
