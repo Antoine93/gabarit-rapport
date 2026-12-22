@@ -6,12 +6,19 @@
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern}
 \RequirePackage[french]{babel}
+\RequirePackage{csquotes}  % Guillemets selon la langue (\enquote), attendu par biblatex
 \RequirePackage[margin=2.3cm,headheight=14pt]{geometry}
 \RequirePackage{graphicx}
 \RequirePackage{float}
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
 \RequirePackage{caption}
+\RequirePackage{array}     % Colonnes >{\raggedright}p{...} dans les tableaux
+\RequirePackage{pdfpages}  % \includepdf : joindre un PDF en annexe
+
+% Dossier des images : \includegraphics{resultats/courbe.png} suffit
+% (les chemins complets comme images/resultats/courbe.png fonctionnent toujours)
+\graphicspath{{images/}}
 
 % Package pour ajouter les listes dans la table des matières
 \RequirePackage{tocbibind}
