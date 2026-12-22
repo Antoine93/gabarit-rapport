@@ -2,7 +2,7 @@
    "latex-workshop.latex.outDir": "%DIR%/build",
    "latex-workshop.latex.rootFile.doNotPrompt": true,
    "latex-workshop.latex.rootFile.useSubFile": false,
-   "latex-workshop.latex.search.rootFiles.include": ["rapport.tex, rapport.tex"],
+   "latex-workshop.latex.search.rootFiles.include": ["rapport.tex"],
    "latex-workshop.latex.recipes": [
       {
          "name": "pdflatex → biber → pdflatex × 2",
