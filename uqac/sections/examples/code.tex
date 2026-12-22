@@ -1,10 +1,10 @@
 % ============================================================
-% EXEMPLES DE CODE SOURCE MATLAB
+% EXEMPLES DE CODE SOURCE
 % ============================================================
 
-\subsection*{Code source MATLAB}
+\subsection*{Code source}
 
-Le style UQAC est préconfiguré pour afficher du code MATLAB avec coloration syntaxique et support des accents.
+Le style UQAC est préconfiguré pour afficher du code MATLAB (par défaut) et Python avec coloration syntaxique et support des accents, ainsi que des sorties console. Chaque langage a son style dans le dossier \texttt{styles/}.
 
 \subsubsection*{Code inline}
 
@@ -108,6 +108,43 @@ Voir le Code~\ref{code:accents} pour un exemple avec accents.
 
 Résultat : Le Code~\ref{code:moyenne} montre comment calculer une moyenne.
 
+\subsubsection*{Code Python}
+
+MATLAB est le langage par défaut. Pour du Python, ajoutez \texttt{style=python} aux options
+du bloc ; ce style est défini dans le fichier \texttt{styles/python.tex}.
+
+\begin{lstlisting}[style=python, caption={Calcul de la moyenne en Python}, label={code:python}]
+def moyenne(valeurs):
+    # Somme divisée par le nombre d'éléments
+    return sum(valeurs) / len(valeurs)
+
+print(f"Moyenne : {moyenne([1, 2, 3]):.2f}")
+\end{lstlisting}
+
+Pour un autre langage reconnu par \texttt{listings} (C, Java, SQL...), indiquez-le avec
+l'option \texttt{language}, par exemple \texttt{language=C}.
+
+\subsubsection*{Sortie console et commandes}
+
+Le style \texttt{console} affiche sans coloration et en petit des commandes ou une sortie de
+programme. Une légende courte entre crochets remplace la légende complète dans la liste des
+codes :
+
+\begin{lstlisting}[style=console, caption={[Exécution des tests]{Exécution des tests : extrait d'une sortie réelle}}, label={code:console}]
+> python -m unittest discover -s tests
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.042s
+
+OK
+\end{lstlisting}
+
+\textbf{Note :} Le texte des blocs de code se copie depuis le PDF sans espaces parasites,
+grâce à l'option \texttt{columns=fullflexible} de \texttt{styles/commun.tex}.
+
+\textbf{Ajouter un langage :} créez \texttt{styles/<langage>.tex} sur le modèle de
+\texttt{python.tex}, puis ajoutez son \texttt{\textbackslash input} dans \texttt{uqac.sty}.
+
 \subsubsection*{Options disponibles pour lstlisting}
 
 \begin{itemize}
@@ -119,6 +156,8 @@ Résultat : Le Code~\ref{code:moyenne} montre comment calculer une moyenne.
 	\item \texttt{frame=single/none} : Cadre autour du code
 	\item \texttt{breaklines=true/false} : Coupure automatique des lignes longues
 	\item \texttt{basicstyle=\textbackslash tiny} : Taille du texte (tiny, small, normalsize)
+	\item \texttt{style=python/console} : Styles définis dans \texttt{uqac.sty}
+	\item \texttt{caption=\{[court]\{long\}\}} : Légende courte pour la liste des codes
 \end{itemize}
 
 \subsubsection*{Exemple complet avec algorithme}
