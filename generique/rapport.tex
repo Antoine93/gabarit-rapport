@@ -1,5 +1,5 @@
 \documentclass{article}
-\usepackage{style}  % Charger le style personnalisé
+\usepackage{style}  % Style : packages, couleurs, titres, code (voir style.sty)
 
 % Packages pour la bibliographie
 \usepackage[backend=biber, style=ieee]{biblatex}
@@ -19,10 +19,10 @@
 \begin{document}
 
 	% Page de titre
-	\input{sections/1-page_titre/page_titre.tex}
+	\input{sections/01-page_titre/page_titre.tex}
 	\newpage
 
-	% Numerotation romaine pour les pages preliminaires
+	% Numérotation romaine pour les pages préliminaires
 	\pagenumbering{roman}
 
 	% Table des matières
@@ -42,27 +42,22 @@
 	\lstlistoflistings
 	\newpage
 
-	% Numerotation arabe pour le contenu principal
+	% Numérotation arabe pour le contenu principal
 	\pagenumbering{arabic}
 
-	% Introduction
-	\input{sections/2-introduction/introduction.tex}
+	\input{sections/02-introduction/introduction.tex}
 	\newpage
 
-  	% Développement
-  	\input{sections/3-developpement/developpement.tex}
+	\input{sections/03-developpement/developpement.tex}
 	\newpage
 
-  	% Résultats
-  	\input{sections/4-resultats/resultats.tex}
+	\input{sections/04-resultats/resultats.tex}
 	\newpage
 
-	% Conclusion
-	\input{sections/5-conclusion/conclusion.tex}
+	\input{sections/05-conclusion/conclusion.tex}
 	\newpage
 
 	% Bibliographie
 	\nocite{*}
 	\printbibliography[heading=bibnumbered, title=Références]
-
 \end{document}
