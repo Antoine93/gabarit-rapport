@@ -4,13 +4,17 @@
 		\vspace*{0.5cm}
 
 		{\Large \universityName}\\[0.2cm]
-		{\Large \departmentName}\\[1.5cm]
+		{\Large \departmentName}
+
+		% \vfill répartit l'espace restant : la page reste équilibrée
+		% quelle que soit la longueur du titre ou le nombre d'auteurs
+		\vfill
 
 		{\LARGE \bfseries \courseName}\\[0.4cm]
 		{\Large \assignmentName}\\[0.3cm]
 		{\large \courseCode}
 
-		\vspace{2cm}
+		\vfill
 
 		{\large Présenté par :}\\[0.3cm]
 		\begin{tabular}{ll}
@@ -18,12 +22,12 @@
 			\ifdefined\authorNameTwo \authorNameTwo & (\studentIDTwo) \\ \fi
 		\end{tabular}
 
-		\vspace{2.5cm}
+		\vfill
 
 		{\large Présenté à :}\\[0.2cm]
 		\professorName
 
-		\vspace{2.5cm}
+		\vfill
 
 		{\large \assignmentDate}
 	\end{center}
