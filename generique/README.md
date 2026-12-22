@@ -9,16 +9,24 @@ gabarit-rapport/
 ├── rapport.tex                 # Fichier principal
 ├── variables.tex               # Métadonnées du document (à modifier pour chaque rapport)
 ├── style.sty                   # Style anonymisé (générique, ne pas modifier)
+├── styles/                    # Styles de code, un fichier par langage (inclus par style.sty)
+│   ├── commun.tex             # Couleurs, cadre, numérotation, accents (tous les langages)
+│   ├── matlab.tex             # MATLAB (langage par défaut)
+│   ├── python.tex             # Python : [style=python]
+│   └── console.tex            # Commandes et sorties : [style=console]
 ├── .vscode/
 │   └── settings.json          # Configuration VS Code (sortie build/)
 ├── sections/                  # TEMPLATES GÉNÉRIQUES
-│   ├── 1-page_titre/
-│   ├── 2-introduction/
-│   ├── 3-developpement/
-│   ├── 4-resultats/
-│   ├── 5-conclusion/
+│   ├── 01-page_titre/         # Page de titre + liste des abréviations, symboles et termes
+│   ├── 02-introduction/
+│   ├── 03-developpement/
+│   ├── 04-resultats/
+│   ├── 05-conclusion/
+│   ├── 06-declaration-ia/     # Déclaration d'usage de l'IA générative
+│   ├── annexes/               # Une annexe par fichier (numérotées A, B, C...)
 │   └── examples/              # Guide de référence LaTeX
-├── images/                    # Images et figures
+├── images/                    # Images et figures (dossier de recherche par défaut)
+├── annexes/                   # PDF à joindre en annexe (\includepdf)
 ├── references/
 │   └── references.bib         # Bibliographie
 └── build/                     # Fichiers intermédiaires (généré automatiquement)
@@ -91,12 +99,16 @@ Chaque section template contient :
 - Une structure de base à suivre
 
 **Sections disponibles :**
-- **1-page_titre/** : Page de titre automatique (utilise `variables.tex`)
-- **2-introduction/** : Contexte, objectifs, organisation
-- **3-developpement/** : Contenu principal avec exemples
-- **4-resultats/** : Résultats expérimentaux et analyse
-- **5-conclusion/** : Synthèse, accomplissements, perspectives
+- **01-page_titre/** : Page de titre automatique (utilise `variables.tex`) et liste des abréviations, symboles et termes (`abreviations.tex`)
+- **02-introduction/** : Contexte, objectifs, organisation
+- **03-developpement/** : Contenu principal avec exemples
+- **04-resultats/** : Résultats expérimentaux et analyse
+- **05-conclusion/** : Synthèse, accomplissements, perspectives
+- **06-declaration-ia/** : Déclaration d'usage de l'IA générative (outils, nature de l'aide)
+- **annexes/** : Annexes, après `\appendix` dans `rapport.tex` ; un PDF se joint avec `\includepdf`
 - **examples/** : Guide de référence permanent
+
+Les sections inutiles (abréviations, déclaration IA, annexes) se retirent en supprimant leur `\input` dans `rapport.tex`.
 
 ### 3. Guide d'Exemples
 
@@ -206,6 +218,21 @@ Le fichier de style inclut automatiquement :
 - TikZ pour diagrammes
 - Et plus...
 
+### Autres réglages
+- `csquotes` : guillemets selon la langue (`\enquote{...}`)
+- `array` : colonnes `>{\raggedright}p{...}` pour les tableaux de texte
+- `pdfpages` : joindre un PDF (`\includepdf`)
+- `\graphicspath{{images/}}` : `\includegraphics{resultats/courbe.png}` suffit
+
+### Styles de code (`styles/`)
+Un fichier par langage, inclus par `style.sty` :
+- `commun.tex` : réglages partagés (cadre, numéros, couleurs, accents) ; le code se copie depuis le PDF sans espaces parasites
+- `matlab.tex` : langage par défaut, aucune option à donner
+- `python.tex` : `\begin{lstlisting}[style=python, caption={...}]`
+- `console.tex` : commandes et sorties, sans coloration : `[style=console]`
+
+Pour ajouter un langage : créer `styles/<langage>.tex` sur le modèle de `python.tex` et ajouter son `\input` dans `style.sty`.
+
 ### Configuration MATLAB
 - Coloration syntaxique complète
 - Support des accents français (é, è, ê, à, ç, etc.)
@@ -219,12 +246,9 @@ Le fichier de style inclut automatiquement :
 \setupheaders{Titre Rapport}{Catégorie}
 ```
 
-#### Logo du rapport (optionnel)
-```latex
-\reportlogo[0.2]{chemin/vers/logo.png}  % Ajouter un logo si nécessaire
-```
-
 ### Couleurs Professionnelles
+- `primaryColor` : couleur des titres et des en-têtes (alias de `baseBlue`) ; la redéfinir change toute la mise en couleur
+- `secondaryColor` : couleur secondaire (alias de `baseGray`)
 - `baseRed` : RGB(180, 0, 0) - Rouge foncé
 - `baseGray` : RGB(64, 64, 64) - Gris foncé
 - `baseBlue` : RGB(0, 51, 102) - Bleu marine professionnel
