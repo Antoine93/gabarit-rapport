@@ -9,16 +9,26 @@ rapport/
 ├── rapport.tex                 # Fichier principal
 ├── variables.tex               # Métadonnées du document (à modifier pour chaque rapport)
 ├── uqac.sty                    # Style UQAC (générique, ne pas modifier)
+├── styles/                    # Styles de code, un fichier par langage (inclus par uqac.sty)
+│   ├── commun.tex             # Couleurs, cadre, numérotation, accents (tous les langages)
+│   ├── matlab.tex             # MATLAB (langage par défaut)
+│   ├── python.tex             # Python : [style=python]
+│   └── console.tex            # Commandes et sorties : [style=console]
 ├── .vscode/
 │   └── settings.json          # Configuration VS Code (sortie build/)
 ├── sections/                  # TEMPLATES GÉNÉRIQUES
-│   ├── 1-page_titre/
-│   ├── 2-introduction/
-│   ├── 3-developpement/
-│   ├── 4-resultats/
-│   ├── 5-conclusion/
+│   ├── 01-page_titre/         # Page de titre + liste des abréviations, symboles et termes
+│   ├── 02-introduction/
+│   ├── 03-developpement/
+│   ├── 04-resultats/
+│   ├── 05-conclusion/
+│   ├── 06-declaration-ia/     # Déclaration d'usage de l'IA générative
+│   ├── annexes/               # Une annexe par fichier (numérotées A, B, C...)
 │   └── examples/              # Guide de référence LaTeX
-├── images/                    # Images et figures
+├── images/                    # Images et figures (dossier de recherche par défaut)
+│   ├── logo/
+│   └── ia/                    # Pictogramme du niveau d'usage de l'IA
+├── annexes/                   # PDF à joindre en annexe (\includepdf)
 ├── references/
 │   └── references.bib         # Bibliographie
 └── build/                     # Fichiers intermédiaires (généré automatiquement)
@@ -96,12 +106,18 @@ Chaque section template contient :
 - Une structure de base à suivre
 
 **Sections disponibles :**
-- **1-page_titre/** : Page de titre automatique (utilise `variables.tex`)
-- **2-introduction/** : Contexte, objectifs, organisation
-- **3-developpement/** : Contenu principal avec exemples
-- **4-resultats/** : Résultats expérimentaux et analyse
-- **5-conclusion/** : Synthèse, accomplissements, perspectives
+- **01-page_titre/** : Page de titre automatique (utilise `variables.tex`) et liste des abréviations, symboles et termes (`abreviations.tex`)
+- **02-introduction/** : Contexte, objectifs, organisation
+- **03-developpement/** : Contenu principal avec exemples
+- **04-resultats/** : Résultats expérimentaux et analyse
+- **05-conclusion/** : Synthèse, accomplissements, perspectives
+- **06-declaration-ia/** : Déclaration d'usage de l'IA générative (outils, niveau, nature de l'aide)
+- **annexes/** : Annexes, après `\appendix` dans `rapport.tex` ; un PDF se joint avec `\includepdf`
 - **examples/** : Guide de référence permanent
+
+Les sections inutiles (abréviations, déclaration IA, annexes) se retirent en supprimant leur `\input` dans `rapport.tex`.
+
+**Travail d'équipe :** décommenter `\authorNameTwo` et `\studentIDTwo` dans `variables.tex` ; la page de titre ajoute la ligne du deuxième étudiant.
 
 ### 3. Guide d'Exemples
 
@@ -210,6 +226,21 @@ Le fichier de style inclut automatiquement :
 - Code source (listings, xcolor)
 - TikZ pour diagrammes
 - Et plus...
+
+### Autres réglages
+- `csquotes` : guillemets selon la langue (`\enquote{...}`)
+- `array` : colonnes `>{\raggedright}p{...}` pour les tableaux de texte
+- `pdfpages` : joindre un PDF (`\includepdf`)
+- `\graphicspath{{images/}}` : `\includegraphics{logo/uqac.jpg}` suffit
+
+### Styles de code (`styles/`)
+Un fichier par langage, inclus par `uqac.sty` :
+- `commun.tex` : réglages partagés (cadre, numéros, couleurs, accents) ; le code se copie depuis le PDF sans espaces parasites
+- `matlab.tex` : langage par défaut, aucune option à donner
+- `python.tex` : `\begin{lstlisting}[style=python, caption={...}]`
+- `console.tex` : commandes et sorties, sans coloration : `[style=console]`
+
+Pour ajouter un langage : créer `styles/<langage>.tex` sur le modèle de `python.tex` et ajouter son `\input` dans `uqac.sty`.
 
 ### Configuration MATLAB
 - Coloration syntaxique complète
