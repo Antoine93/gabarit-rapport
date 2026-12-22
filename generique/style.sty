@@ -29,14 +29,14 @@
 \RequirePackage{titlesec}
 \RequirePackage{fancyhdr}
 
-% Couleurs pour rapports confidentiels
+% Couleurs du document (palette neutre)
 \definecolor{baseRed}{RGB}{180,0,0}
 \definecolor{baseGray}{RGB}{64,64,64}
 \definecolor{baseBlue}{RGB}{0,51,102}
 \definecolor{warningOrange}{RGB}{255,140,0}
 
-% Alias de couleurs (compatibilité et nommage sémantique)
-\colorlet{primaryColor}{baseBlue}    % Couleur primaire pour titres et accents
+% Alias sémantiques : changer primaryColor change toute la mise en couleur
+\colorlet{primaryColor}{baseBlue}    % Titres, en-têtes et accents
 \colorlet{secondaryColor}{baseGray}  % Couleur secondaire
 
 % Couleurs pour MATLAB
@@ -147,21 +147,24 @@
 	{Ω}{{$\Omega$}}1
 }
 
-% Style des titres (utilise baseBlue pour un style professionnel)
+% Style des titres
 \titleformat{\section}
-{\color{baseBlue}\normalfont\Large\bfseries}
-{\color{baseBlue}\thesection}{1em}{}
+{\color{primaryColor}\normalfont\Huge\bfseries}
+{\color{primaryColor}\thesection}{1em}{}
 \titleformat{\subsection}
-{\color{baseBlue}\normalfont\large\bfseries}
-{\color{baseBlue}\thesubsection}{1em}{}
+{\color{primaryColor}\normalfont\Large\bfseries}
+{\color{primaryColor}\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+{\color{primaryColor}\normalfont\normalsize\bfseries}
+{\color{primaryColor}\thesubsubsection}{1em}{}
 
 % Commande pour configurer les en-têtes et pieds de page
 \newcommand{\setupheaders}[2]{%
 	\pagestyle{fancy}
 	\fancyhf{}
 	\renewcommand{\headrulewidth}{0.4pt}
-	\fancyhead[L]{#1}  % En-tête gauche
-	\fancyhead[R]{#2}  % En-tête droite
+	\fancyhead[L]{\color{primaryColor}#1}
+	\fancyhead[R]{\color{primaryColor}#2}
 	\fancyfoot[C]{\thepage}
 }
 
