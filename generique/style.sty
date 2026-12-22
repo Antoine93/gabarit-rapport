@@ -168,19 +168,6 @@
 	\fancyfoot[C]{\thepage}
 }
 
-% Commande pour le logo du rapport (optionnelle)
-\newcommand{\reportlogo}[2][0.2]{%
-	% Utilisez cette commande pour ajouter un logo :
-	% \reportlogo[largeur]{chemin/vers/logo.png}
-	\ifx&#2&%
-		% Pas de logo si le chemin est vide
-	\else%
-		\begin{center}
-			\includegraphics[width=#1\textwidth]{#2}
-		\end{center}
-	\fi%
-}
-
 % Liens cliquables (table des matières, renvois, citations), sans encadré coloré
 % Chargé en dernier, comme le recommande hyperref
 \RequirePackage[hidelinks]{hyperref}
