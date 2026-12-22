@@ -99,6 +99,50 @@ Pour fusionner des cellules, utilisez \texttt{\textbackslash multicolumn} :
 	\end{tabular}
 \end{table}
 
+\subsubsection*{Tableau de texte (colonnes à largeur fixe)}
+
+Pour des cellules de texte long, une colonne \texttt{p\{largeur\}} passe à la ligne
+automatiquement. Le préfixe \texttt{>\{\textbackslash raggedright\}} (package \texttt{array},
+chargé par le style) aligne le texte à gauche au lieu de le justifier ; la dernière colonne
+doit se terminer par \texttt{\textbackslash arraybackslash}. \texttt{\textbackslash small} et
+un \texttt{\textbackslash tabcolsep} réduit font tenir plus de texte en largeur.
+
+\begin{table}[H]
+	\centering
+	\caption{Comparaison des méthodes}
+	\label{tab:exemple5}
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{|>{\raggedright}p{0.2\textwidth}|>{\raggedright}p{0.32\textwidth}|>{\raggedright\arraybackslash}p{0.32\textwidth}|}
+		\hline
+		\textbf{Méthode} & \textbf{Avantages} & \textbf{Limites} \\
+		\hline
+		Euler & Simple à implémenter, peu coûteuse par pas & Précision d'ordre 1 : exige un pas très petit \\
+		\hline
+		Runge-Kutta 4 & Précision d'ordre 4 pour un coût raisonnable & Quatre évaluations de la fonction par pas \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\textbf{Code :}
+\begin{verbatim}
+\begin{table}[H]
+  \centering
+  \caption{Comparaison des méthodes}
+  \label{tab:exemple5}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{|>{\raggedright}p{0.2\textwidth}|
+                   >{\raggedright\arraybackslash}p{0.7\textwidth}|}
+    \hline
+    \textbf{Méthode} & \textbf{Description} \\
+    \hline
+    Euler & Texte long qui passe à la ligne... \\
+    \hline
+  \end{tabular}
+\end{table}
+\end{verbatim}
+
 \subsubsection*{Référencer un tableau}
 
 Pour référencer un tableau dans le texte, utilisez \texttt{\textbackslash ref\{label\}} :
