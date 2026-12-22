@@ -9,7 +9,7 @@ Template anonymisé et réutilisable pour tout type de rapport.
 
 **Caractéristiques:**
 - Style professionnel anonyme (sans logo ni information institutionnelle)
-- Palette de couleurs neutre
+- Palette de couleurs neutre : titres et en-têtes en `primaryColor` (bleu marine), à redéfinir pour changer toute la mise en couleur
 - Variables minimales à configurer
 - [Documentation complète](generique/README.md)
 
@@ -28,6 +28,7 @@ Template pour les rapports académiques à l'Université du Québec à Chicoutim
 - Logo et couleurs UQAC
 - Structure académique complète
 - Champs pour cours, professeur, code permanent
+- Deuxième étudiant optionnel (travail d'équipe)
 - [Documentation complète](uqac/README.md)
 
 **Variables à modifier:**
@@ -48,15 +49,19 @@ Les deux gabarits partagent la même structure:
 gabarit/
 ├── rapport.tex                 # Fichier principal
 ├── variables.tex               # Métadonnées à personnaliser
-├── *.sty                       # Fichier de style
+├── *.sty                       # Fichier de style (uqac.sty ou style.sty)
+├── styles/                    # Styles de code, un fichier par langage (commun, MATLAB, Python, console)
 ├── sections/
-│   ├── 1-page_titre/          # Page de titre
-│   ├── 2-introduction/        # Introduction
-│   ├── 3-developpement/       # Développement
-│   ├── 4-resultats/           # Résultats
-│   ├── 5-conclusion/          # Conclusion
-│   └── examples/              # Guide LaTeX (formules, tableaux, figures, code)
-├── images/                    # Dossier pour les images
+│   ├── 01-page_titre/         # Page de titre + liste des abréviations, symboles et termes
+│   ├── 02-introduction/       # Introduction
+│   ├── 03-developpement/      # Développement
+│   ├── 04-resultats/          # Résultats
+│   ├── 05-conclusion/         # Conclusion
+│   ├── 06-declaration-ia/     # Déclaration d'usage de l'IA générative
+│   ├── annexes/               # Annexes (A, B, C...)
+│   └── examples/              # Guide LaTeX (formules, tableaux, figures, code, texte)
+├── images/                    # Dossier pour les images (dossier de recherche par défaut)
+├── annexes/                   # PDF à joindre en annexe
 ├── references/
 │   └── references.bib         # Bibliographie
 └── build/                     # Fichiers de compilation (auto-généré)
@@ -80,7 +85,7 @@ pdflatex -output-directory=build rapport.tex
 pdflatex -output-directory=build rapport.tex
 
 # Avec latexmk (recommandé)
-latexmk -pdf rapport.tex
+latexmk -pdf -outdir=build rapport.tex
 ```
 
 ## Fonctionnalités
@@ -88,7 +93,9 @@ latexmk -pdf rapport.tex
 - Configuration centralisée des métadonnées (`variables.tex`)
 - Sections pré-structurées avec commentaires `% TODO:`
 - Guide d'exemples LaTeX complet (`sections/examples/`)
-- Support MATLAB avec coloration syntaxique
+- Code MATLAB (par défaut), Python et sorties console avec coloration syntaxique ; le code se copie depuis le PDF sans espaces parasites
+- Liste des abréviations, déclaration d'usage de l'IA et annexes (PDF joints avec `\includepdf`), à retirer si inutiles
+- Table des matières et renvois cliquables
 - Bibliographie avec Biber
 - Configuration VS Code incluse
 - Compilation dans `build/` (garde la racine propre)
