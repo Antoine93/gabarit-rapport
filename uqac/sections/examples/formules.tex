@@ -50,6 +50,17 @@ Ou sans numérotation avec \texttt{align*} :
 	u(x,0) &= f(x)
 \end{align*}
 
+Pour nommer et référencer chaque ligne d'un système (par exemple des contraintes), placez un
+\texttt{\textbackslash label} sur chaque ligne et une description à droite avec
+\texttt{\&\& \textbackslash text\{...\}} :
+
+\begin{align}
+	\sum_{i=1}^{n} x_i &= 1 && \text{somme unitaire} \label{eq:somme}\\
+	x_i &\ge 0 \quad \forall i && \text{positivité} \label{eq:positivite}
+\end{align}
+
+La contrainte~\eqref{eq:somme} impose... ; la contrainte~\eqref{eq:positivite}...
+
 \subsubsection*{Matrices}
 
 Les matrices utilisent l'environnement \texttt{pmatrix}, \texttt{bmatrix}, ou \texttt{vmatrix} :

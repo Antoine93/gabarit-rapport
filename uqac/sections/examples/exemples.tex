@@ -18,8 +18,9 @@ Ce document présente des exemples d'utilisation de LaTeX pour vous aider à str
 	\item Formules mathématiques (inline et display)
 	\item Tableaux et tableaux complexes
 	\item Figures et images
-	\item Code source MATLAB avec coloration syntaxique
-	\item Références bibliographiques
+	\item Code source (MATLAB, Python, console) avec coloration syntaxique
+	\item Structure du texte (paragraphes titrés, citations)
+	\item Références croisées et bibliographiques
 \end{itemize}
 
 % Inclure les différents exemples
@@ -27,6 +28,41 @@ Ce document présente des exemples d'utilisation de LaTeX pour vous aider à str
 \input{sections/examples/tableaux.tex}
 \input{sections/examples/figures.tex}
 \input{sections/examples/code.tex}
+
+\subsection*{Structure du texte}
+
+\subsubsection*{Paragraphes titrés}
+
+Pour structurer une sous-section sans ajouter de niveau numéroté, utilisez
+\texttt{\textbackslash paragraph\{Titre.\}} : le titre en gras ouvre le paragraphe.
+
+\paragraph{Exemple.} Ce paragraphe commence par un titre en gras, sur la même ligne que le texte.
+
+\subsubsection*{Citations}
+
+Une citation courte se met entre guillemets avec \texttt{\textbackslash enquote\{...\}} (package
+\texttt{csquotes}) : les guillemets français et leurs espaces sont ajoutés automatiquement, par
+exemple \enquote{une citation}. Une citation longue, ou une phrase à mettre en valeur comme une
+question de recherche, va dans l'environnement \texttt{quote} :
+
+\begin{quote}
+	\emph{Question de recherche formulée en une phrase, mise en retrait du texte.}
+\end{quote}
+
+\subsection*{Références croisées}
+
+Préfixez chaque \texttt{\textbackslash label} selon ce qu'il désigne, pour que les renvois
+restent lisibles dans le code source :
+
+\begin{itemize}
+	\item \texttt{sec:} sections et sous-sections (\texttt{\textbackslash label\{sec:resultats\}})
+	\item \texttt{fig:} figures, \texttt{tab:} tableaux, \texttt{code:} codes
+	\item \texttt{eq:} équations, citées avec \texttt{\textbackslash eqref} pour avoir les parenthèses
+	\item \texttt{annexe:} annexes (\texttt{l'Annexe\textasciitilde\textbackslash ref\{annexe:exemple\}})
+\end{itemize}
+
+Placez une espace insécable \texttt{\textasciitilde} entre le mot et le renvoi
+(\texttt{Tableau\textasciitilde\textbackslash ref\{tab:exemple1\}}) pour éviter une coupure de ligne entre les deux.
 
 \subsection*{Références bibliographiques}
 
