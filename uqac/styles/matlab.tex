@@ -1,0 +1,22 @@
+% ============================================================
+% STYLE MATLAB (langage par défaut)
+% ============================================================
+% Usage : \begin{lstlisting}[caption={...}] (rien à préciser)
+%         ou [style=matlab] si un autre style est actif
+% ============================================================
+
+\lstdefinestyle{matlab}{
+	language=Matlab,
+	morecomment=[l][\color{matlabcomment}]{\%},
+	morestring=[b]',
+	moredelim=[is][\color{black}]{$$}{$$},
+	morekeywords={%
+		ones, zeros, nan, inf, rand, randn, eye, diag, disp, error, warning, clear, load, save,
+		help, who, whos, size, length, ndims, numel, reshape, repmat, squeeze, flipdim, flip,
+		fliplr, flipud, rot90, find, end, sum, prod, cumsum, cumprod, sort, sortrows, min, max,
+		mean, std, var, median, mode, diff, gradient, unique, union, intersect, setdiff,
+		setxor, ismember, histogram, hist, subplot},
+}
+
+% MATLAB par défaut pour tous les blocs de code
+\lstset{style=matlab}
