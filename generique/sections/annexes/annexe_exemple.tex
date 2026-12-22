@@ -1,0 +1,20 @@
+% ============================================================
+% ANNEXE A. EXEMPLE
+% ============================================================
+% Instructions :
+% - Une annexe par fichier dans sections/annexes/, incluse dans rapport.tex
+%   après \appendix ; séparer deux annexes par \newpage
+% - Après \appendix, \section numérote A, B, C...
+% - Placez les PDF à joindre dans le dossier annexes/ à la racine
+% ============================================================
+
+\section{Titre de l'annexe}
+\label{annexe:exemple}
+
+% TODO: Contenu de l'annexe (texte, tableaux, code, figures...)
+
+Contenu complémentaire, référencé dans le texte par l'Annexe~\ref{annexe:exemple}.
+
+% Joindre un PDF entier (toutes les pages, réduites à 85 % pour garder
+% l'en-tête et le pied de page du rapport) :
+% \includepdf[pages=-, scale=0.85, pagecommand={}]{annexes/document.pdf}
