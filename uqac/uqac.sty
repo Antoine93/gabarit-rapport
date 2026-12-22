@@ -162,11 +162,10 @@
 	\fancyfoot[C]{\thepage}
 }
 
-% Commande pour le logo
+% Commande pour le logo (largeur en fraction de \textwidth, 0.2 par défaut)
+% Ne centre pas : à placer dans un environnement center au besoin
 \newcommand{\uqaclogo}[1][0.2]{%
-	\begin{center}
-		\includegraphics[width=#1\textwidth]{sections/page_titre/img/uqac.svg}
-	\end{center}
+	\includegraphics[width=#1\textwidth]{images/logo/uqac.jpg}%
 }
 
 % Liens cliquables (table des matières, renvois, citations), sans encadré coloré
